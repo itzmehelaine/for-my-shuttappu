@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise for Shuttumani ♡</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap');
+
+    body, html {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        font-family: 'Poppins', sans-serif;
+        overflow: hidden;
+        color: white;
+        text-align: center;
+    }
+
+    .slide {
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: absolute;
+        top: 0;
+        left: 0;
+        opacity: 0;
+        transition: opacity 1s ease;
+        pointer-events: none;
+        background: #7cc6e6; /* soft sky blue bg */
+    }
+
+    .slide.active {
+        opacity: 1;
+        pointer-events: all;
+        z-index: 10;
+    }
+
+    .btn {
+        padding: 15px 35px;
+        font-size: 1.6em;
+        margin: 20px;
+        background: #ffc0cb; /* baby pink */
+        color: white;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        transition: transform 0.2s;
+    }
+
+    .btn:hover {
+        transform: scale(1.1);
+    }
+
+    .surprise-btn {
+        background: #add8e6; /* baby blue for first button */
+    }
+
+    .text {
+        font-size: 2.8em;
+        margin: 20px;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .box {
+        background: #ffc0cb; /* baby pink box */
+        padding: 40px 60px;
+        border-radius: 40px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        max-width: 90%;
+    }
+
+    .option-box {
+        margin: 50px;
+        cursor: pointer;
+        transition: transform 0.3s;
+    }
+
+    .option-box:hover {
+        transform: scale(1.1);
+    }
+
+    /* Special backgrounds */
+    #slide1 { background: #ffb6c1; } /* baby pink for fireworks */
+    #slide7a { background: #8b0000; } /* wine red for marry me */
+    #slide7b { background: #000080; } /* navy blue for sundhari */
+
+    /* Fireworks */
+    .fireworks {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+
+    /* Lip kisses */
+    .lips {
+        position: absolute;
+        font-size: 4em;
+        opacity: 0;
+        animation: kiss 3s infinite;
+    }
+
+    @keyframes kiss {
+        0% { transform: translateY(100px) scale(0); opacity: 0; }
+        50% { opacity: 0.8; }
+        100% { transform: translateY(-400px) scale(1.5); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<!-- Slide 1 -->
+<div id="slide1" class="slide active">
+    <div class="fireworks" id="fireworks"></div>
+    <button class="btn surprise-btn" onclick="goTo(2)">surprisee</button>
+</div>
+
+<!-- Slide 2 -->
+<div id="slide2" class="slide">
+    <div class="box">
+        <div class="text">happy new year my shuttumaniiii</div>
+    </div>
+    <button class="btn" onclick="goTo(3)">heheh</button>
+    <button class="btn" onclick="goTo(4)">no</button>
+</div>
+
+<!-- Slide 3 -->
+<div id="slide3" class="slide">
+    <div class="text">shyo nte cutie pie</div>
+    <button class="btn" onclick="goTo(5)">next</button>
+</div>
+
+<!-- Slide 4 -->
+<div id="slide4" class="slide">
+    <div class="text">patti thirich poda</div>
+    <button class="btn" onclick="goTo(2)">previous slide</button>
+</div>
+
+<!-- Slide 5 -->
+<div id="slide5" class="slide">
+    <div class="text">happy new year my shuttumani<br>i love you sosososoooo much</div>
+    <button class="btn" onclick="goTo(6)">next</button>
+</div>
+
+<!-- Slide 6: Choose FOREVER options -->
+<div id="slide6" class="slide">
+    <div class="text" style="font-size:2.5em;">choose one ♡</div>
+    <div class="option-box" onclick="goTo(7)"> <!-- leads to marry me -->
+        <img src="https://thumbs.dreamstime.com/z/cartoon-engagement-ring-sparkling-diamond-gemstone-white-vibrant-illustration-classic-gold-featuring-brilliant-cut-417834579.jpg" width="300" alt="Forever Ring">
+        <div class="text" style="font-size:2.2em; margin-top:20px;">FOREVER</div>
+    </div>
+    <div class="option-box" onclick="goTo(8)"> <!-- leads to sundhari -->
+        <img src="https://thumbs.dreamstime.com/b/bunch-tulip-flower-floral-gift-bouquet-cartoon-cute-spring-rose-hydrangea-bloom-cut-valentine-garden-fresh-b-bunch-343590785.jpg" width="300" alt="Forever Bouquet">
+        <div class="text" style="font-size:2.2em; margin-top:20px;">forever</div>
+    </div>
+</div>
+
+<!-- Slide 7a: Marry me -->
+<div id="slide7a" class="slide">
+    <div class="text" style="font-size:3.5em;">WILL YOU MARRY ME SHUTTU?</div>
+    <button class="btn" onclick="goTo(9)">yes</button>
+    <button class="btn" onclick="goTo(9)">YES!</button>
+</div>
+
+<!-- Slide 7b: Sundhari kutty -->
+<div id="slide7b" class="slide">
+    <div class="text" style="font-size:3em;">CAN I BE YOUR SUNDHARI KUTTY FOREVER?</div>
+    <button class="btn" onclick="goTo(9)">yes</button>
+    <button class="btn" onclick="goTo(9)">YES!</button>
+</div>
+
+<!-- Slide 9: mwahhhhh -->
+<div id="slide9" class="slide">
+    <div class="lips">💋</div>
+    <div class="lips" style="left:10%; animation-delay:0.5s;">💋</div>
+    <div class="lips" style="right:10%; animation-delay:1s;">💋</div>
+    <div class="lips" style="left:30%; animation-delay:1.5s;">💋</div>
+    <div class="lips" style="right:30%; animation-delay:2s;">💋</div>
+    <div class="text" style="font-size:5em;">mwahhhhhhhhh</div>
+    <button class="btn" onclick="goTo(10)">pinney...</button>
+</div>
+
+<!-- Slide 10: Final -->
+<div id="slide10" class="slide">
+    <div class="text" style="font-size:2.5em; max-width:90%;">
+        i'm so happy i met u shuttu<br>
+        i love you so much<br>
+        idk how to code and stuff but :)<br>
+        thats it ♡
+    </div>
+</div>
+
+<script>
+// Fireworks animation
+const canvas = document.createElement('canvas');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+canvas.style.position = 'absolute';
+canvas.style.top = '0';
+canvas.style.left = '0';
+document.getElementById('fireworks').appendChild(canvas);
+const ctx = canvas.getContext('2d');
+
+let particles = [];
+
+function createParticle() {
+    return {
+        x: Math.random() * canvas.width,
+        y: canvas.height,
+        vx: Math.random() * 4 - 2,
+        vy: Math.random() * -12 - 8,
+        radius: Math.random() * 3 + 2,
+        alpha: 1
+    };
+}
+
+function animateFireworks() {
+    if (document.querySelector('#slide1').classList.contains('active')) {
+        for (let i = 0; i < 5; i++) particles.push(createParticle());
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        particles.forEach((p, i) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.3;
+            p.alpha -= 0.01;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255,255,255,${p.alpha})`;
+            ctx.fill();
+
+            if (p.alpha <= 0) particles.splice(i, 1);
+        });
+    }
+    requestAnimationFrame(animateFireworks);
+}
+animateFireworks();
+
+// Navigation
+function goTo(n) {
+    document.querySelector('.slide.active').classList.remove('active');
+    if (n === 7) document.getElementById('slide7a').classList.add('active');
+    else if (n === 8) document.getElementById('slide7b').classList.add('active');
+    else document.getElementById('slide' + n).classList.add('active');
+}
+
+window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
